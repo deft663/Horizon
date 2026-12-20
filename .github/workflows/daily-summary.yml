@@ -3,9 +3,9 @@ name: Daily Horizon Summary
 on:
   schedule:
     # GitHub Actions cron uses UTC (Asia/Shanghai = UTC + 8).
-    # 23:00 UTC = 07:00 Beijing time; 12:00 UTC = 20:00 Beijing time.
+    # 23:00 UTC = 07:00 Beijing time; 10:00 UTC = 18:00 Beijing time.
     - cron: '0 23 * * *'
-    - cron: '0 12 * * *'
+    - cron: '0 10 * * *'
   workflow_dispatch:
 
 jobs:
