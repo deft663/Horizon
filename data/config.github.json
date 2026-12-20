@@ -177,7 +177,7 @@
   },
   "email": {
     "enabled": true,
-    "smtp_server": "smtp.qq.com",
+    "smtp_server": "smtp.163.com",
     "smtp_port": 465,
     "smtp_username": null,
     "imap_enabled": false,
