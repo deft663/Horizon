@@ -55,7 +55,7 @@ jobs:
 
       - name: Run Horizon
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          OPENDESIGN_API_KEY: ${{ secrets.OPENDESIGN_API_KEY }}
           LWN_KEY: ${{ secrets.LWN_KEY }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
           HORIZON_EMAIL_ADDRESS: ${{ secrets.HORIZON_EMAIL_ADDRESS }}
