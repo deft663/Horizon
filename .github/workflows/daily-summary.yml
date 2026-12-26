@@ -1,12 +1,7 @@
 name: Daily Horizon Summary
 
 on:
-  schedule:
-    # GitHub Actions cron uses UTC (Asia/Shanghai = UTC + 8).
-    # 23:05 UTC = 07:05 Beijing time; 11:35 UTC = 19:35 Beijing time.
-    # Avoid minute 0: GitHub drops/delays schedule events fired at the top of the hour.
-    - cron: '5 23 * * *'
-    - cron: '35 11 * * *'
+  # Triggered once daily by an external scheduler for predictable timing.
   workflow_dispatch:
 
 jobs:
