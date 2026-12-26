@@ -6,177 +6,128 @@ lang: zh
 ---
 
 {% raw %}
-> 从 82 条内容中筛选出 7 条重要资讯。
+> 从 67 条内容中筛选出 5 条重要资讯。
 
 ---
 
 **科技新闻**
-1. [vLLM v0.36.0 发布：新增 FP8 与 NVFP4 KV 缓存及多种量化注意力后端](#item-tech-news-1) ⭐️ 8.0/10
-2. [Freenet 1.0 发布：Rust 重写并采用 WebAssembly](#item-tech-news-2) ⭐️ 8.0/10
-3. [谷歌发现 Debian anacron 包被植入后门，可 root 执行载荷](#item-tech-news-3) ⭐️ 8.0/10
-4. [Grug Brained Developer：用原始人幽默谈软件复杂度](#item-tech-news-4) ⭐️ 7.0/10
-5. [日本数字厅系统遭非法访问，约 30 万人个人信息或外泄](#item-tech-news-5) ⭐️ 7.0/10
+1. [Freenet 1.0 发布：Rust 重写去中心化匿名平台](#item-tech-news-1) ⭐️ 7.0/10
+2. [John Baez 提出“后千禧年问题”框架](#item-tech-news-2) ⭐️ 7.0/10
+3. [朝鲜黑客借美国 AI 窃取逾 1,400 人文件](#item-tech-news-3) ⭐️ 7.0/10
 
 **财经新闻**
-1. [商务部回应美方拟签署出口管制现代化法案：坚决反对并将反制](#item-finance-news-1) ⭐️ 7.0/10
-2. [西安奕材拟投约 97 亿元建合肥 12 英寸硅片基地，并追加约 60 亿元扩产武汉](#item-finance-news-2) ⭐️ 7.0/10
+1. [工信部部署 2027 年行业治理：整治无序竞争、调控光伏与锂电池产能](#item-finance-news-1) ⭐️ 7.0/10
+2. [北京印发“十五五”金融业发展规划](#item-finance-news-2) ⭐️ 7.0/10
 
 ---
 
 ## 科技新闻
 
 <a id="item-tech-news-1"></a>
-### [vLLM v0.36.0 发布：新增 FP8 与 NVFP4 KV 缓存及多种量化注意力后端](https://github.com/vllm-project/vllm/releases/tag/v0.36.0) ⭐️ 8.0/10
+### [Freenet 1.0 发布：Rust 重写去中心化匿名平台](https://freenet.org/about/news/freenet-1-0/) ⭐️ 7.0/10
 
-vLLM 发布 v0.36.0，本次发布包含 1,055 个提交与 427 名贡献者（其中 107 名为新贡献者）。在注意力与 KV 缓存方面，该版本通过 FlashAttention 4 在 Hopper SM90 上实现原生 FP8-KV 注意力，新增用于全注意力层的 NVFP4 KV 缓存并与滑动窗口层的 FP8 搭配，还增加 \`--attention-backend CAKE\`（FlashInfer Cake FMHA）选项以及 Intel XPU 的 \`XPU\_ATTN\` 后端与可扩展 KV 缓存。模型支持覆盖 Qwen4 MoE（CUDA、ROCm、XPU，含 RedHat NVFP4 与 DGX Spark 配置）、Amazon-FMR Ergo、Molmo3 多模态、Cohere Transcribe 2.0 与 SigLIP2 NaFlex 嵌入模型等；规格化解码方面新增 ZAYA1.5-8B-Diffusion 自投机解码、独立 Cohere DSpark draft 与分层 LM head。发布还给出 ROCm 10.1 镜像的升级内容（包括 PyTorch 2.14、AITER v0.1.31.post1 与 \`amd-kernels v20261201.00\`）、DeepEP 的进程内通信死锁修复，以及 Rust 前端对 Anthropic \`/v1/messages\` 与 \`/v1/responses/render\` 的支持。默认的 PyPI wheel 与 Docker 镜像基于 CUDA 13.2，同时提供 ROCm 10.1、CPU 和 XPU 镜像。
+Freenet 项目发布 1.0 版本，这是该去中心化匿名平台的 Rust 重写。新版以 Rust 重新实现，而非对旧 Java 代码库的增量更新；现有材料未说明其实际采用规模、升级兼容性，或匿名性保证是否发生变化。
 
-github · khluu · 12月25日 10:21
+hackernews · theanonymousone · 12月25日 18:01 · [社区讨论](https://news.ycombinator.com/item?id=51052051)
 
-**「背景」** vLLM 是广泛使用的开源大语言模型推理引擎，核心优化之一是分页 KV 缓存，因此 KV 缓存的量化精度与注意力后端可直接决定长上下文场景的显存占用与吞吐。此前 vLLM 对 KV 缓存的支持以 FP8 和按硬件区分的注意力内核为主；本次发布把 NVFP4（仅用于全注意力层）与 FP8（滑动窗口层）组合起来，并为 Hopper SM90 提供原生 FP8-KV 的 FlashAttention 4 路径。
+**「背景」** Freenet 1.0 并非 2000 年代初的同名网络：外部报道称，两者都追溯到创始人 Ian Clarke，但旧系统自 2023 年起改称 Hyphanet。当前 1.0 版本多年以 Locutus 为工作名开发，核心 freenet-core 由 Rust 实现。
 
-**「影响与升级注意」** 对部署方而言，SM90（Hopper）用户现在可以选择原生 FP8-KV 的 FlashAttention 4 路径，也可对全注意力层启用 NVFP4 KV 缓存来进一步压缩显存；使用 CAKE 需要改用 \`--attention-backend CAKE\` 显式指定，并按发布说明从 FlashInfer 取用对应内核。升级时需注意发行形态的变化：默认 pip 与 Docker 已切换到 CUDA 13.2，wheel 采用 \`cp311-abi3\` 标记；ROCm 版本需通过 0.36.0 对应的 rocm101 索引或镜像获取，XPU 应用 uv 的索引配置说明来安装。
+**「影响」** 对打算长期运行节点或基于其开发应用的团队，外部报道把路由、滥用抵抗和开发者体验在大量陌生节点加入后的表现列为待观察问题，部署前需要独立验证。
 
-**标签**: `#vLLM`, `#LLM inference`, `#KV cache`, `#quantization`, `#release`
+**「社区讨论」** 评论区对匿名性的价值有分歧：有人强调若 Freenet 不能提供强匿名性，它就相对现有互联网缺少独特卖点，也有人主张应区分内容消费者与创作者的匿名需求、隐私与匿名，以及持久假名身份。另有用户报告停止服务和卸载并不彻底，需手动移除 root 拥有的符号链接，认为当前版本过于侵入。
+
+<details><summary>参考链接</summary>
+<ul>
+<li>Freenet reaches 1.0 after a year live, promising app compatibility | Global Eye 24</li>
+<li>Freenet 1.0 Isn&#x27;t the Freenet You Remember — And That&#x27;s the Interesting Part - DEV Community</li>
+<li>Freenet 1.0 Is Out, but It Is Not the Old Anonymous Network — Geeky Nigeria</li>
+<li>Freenet 1.0 Isn&#x27;t the Freenet You Remember — And That&#x27;s the Interesting Part - DEV Community</li>
+
+</ul>
+</details>
+
+**标签**: `#Freenet`, `#decentralized web`, `#peer-to-peer`, `#anonymity`, `#Rust`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [Freenet 1.0 发布：Rust 重写并采用 WebAssembly](https://freenet.org/about/news/freenet-1-0/) ⭐️ 8.0/10
+### [John Baez 提出“后千禧年问题”框架](https://johncarlosbaez.wordpress.com/2026/12/25/post-millennium-problem-1/) ⭐️ 7.0/10
 
-Freenet 1.0 已发布，这是 Ian Clarke 的去中心化网络平台的新版本。评论者指出，当前项目与 2000 年代初的同名项目并非同一实现：原项目已更名为 Hyphanet，仍以 Java 实现；新版则用 Rust 重写，并采用基于 WebAssembly 的设计。现有材料未提供官方功能清单或兼容性说明。
+John Baez 在博客文章《Post-Millennium Problem 1》中提出“后千禧年问题”框架，作为该系列的首篇，讨论近期 AI 辅助数学进展之后数学界应提出哪些新问题。该文在 Hacker News 上引发讨论，但材料未提供文章正文或具体技术结果，因此目前能确认的是问题框架提议，而非已完成的证明、工具或版本。这一框架面向数学研究者，核心是重新设定公开问题，而不是交付某个软件产品。
 
-hackernews · theanonymousone · 12月25日 18:01 · [社区讨论](https://news.ycombinator.com/item?id=51052051)
+hackernews · lokicik · 12月25日 14:11 · [社区讨论](https://news.ycombinator.com/item?id=51049767)
 
-**「背景」** Freenet 是 Ian Clarke 主导、面向无服务器应用的去中心化平台。其官方发布页将 1.0 的发布日期标为 2026 年 12 月 25 日；外部报道称，该项目已实际运行一年，并从实验阶段转入稳定状态。
+**「背景」** 这一提议出现在 AI 已开始对长期数学问题产生进展的讨论背景中：Hacker News 上有评论以“AI 解决了黎曼假设”的说法表达惊讶，但该说法在文章材料中并未得到证实。Baez 用“后千禧年问题”的标题，把新框架接在原有千禧年数学难题传统之后，重点从已解决问题转向下一批值得提出的问题。
 
-**「影响」** 对考虑试用的 macOS 用户而言，现有用户报告提示清理流程可能不完整：运行 \`freenet service uninstall\` 并关闭应用后服务仍在运行，且会留下 root 所有的符号链接，需要手动移除。
-
-**「社区讨论」** 有评论认为，如果 Freenet 不能提供强匿名性，它就缺乏相对于现有互联网的独特卖点。另有评论肯定其 WebAssembly 路线，但批评各平台各自定义 ABI，增加了工具链的适配难度。
+**「社区讨论」** 评论区的主要分歧在于 Baez 的选题是否切中 AI 时代：一位评论者认为千禧年问题的价值正在于“多年攻不动”，后继清单应保留 AI 仍难解的问题，而不是沿着近期已被推进的问题延伸；另一位则赞赏 Baez 用新问题回应前沿实验室的大量产出。也有读者认为文章把黎曼假设从终点变成起点，并把它与超对称 4D N=4 TQFT 等方向联系起来，同时有人怀疑所提问题难度不足以支撑到 2027 年之后。
 
 <details><summary>参考链接</summary>
 <ul>
-<li>Freenet 1.0 | Freenet</li>
-<li>Freenet reaches 1.0 after a year live, promising app compatibility | Global Eye 24</li>
-<li>Ian Clarke Releases Freenet 1.0 as Decentralized Web Alternative — TechNewsReel</li>
+<li><a href="https://news.ycombinator.com/item?id=51049767">Post - Millennium Problem 1 | Hacker News</a></li>
 
 </ul>
 </details>
 
-**标签**: `#Freenet`, `#decentralized networking`, `#peer-to-peer`, `#Rust`, `#WebAssembly`
+**标签**: `#mathematics`, `#AI-assisted research`, `#research problems`, `#Hacker News discussion`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [谷歌发现 Debian anacron 包被植入后门，可 root 执行载荷](https://www.openwall.com/lists/oss-security/2026/12/24/12) ⭐️ 8.0/10
+### [朝鲜黑客借美国 AI 窃取逾 1,400 人文件](https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b?st=6SzTEH) ⭐️ 7.0/10
 
-谷歌安全团队称在审计 Debian 软件包时发现 anacron 被植入后门，影响 2.3-46 至 2.3-53 版本，攻击者可借此让一段 4 KB 的载荷以 root 权限运行。该后门自 2025 年 12 月起存在，藏在一段错误修复代码中，载荷内容未知，团队推测其用途是加载更多代码。团队表示已在本地验证该后门可用，并于 12 月 23 日通报 Debian。
+据《华尔街日报》调查，朝鲜黑客利用美国 AI 工具开发恶意软件，相关服务器存有从逾 1,400 名受害者处窃取的文件。在 10 月币安 60 亿美元失窃案发生前，该团伙已入侵至少 5 名币安员工的电脑，其中包括 2 名高管。报道称，黑客的 Claude 聊天标题显示他们试图窃取密码和键盘输入；其常见手法包括用虚假视频通话偷录受害者、诱导对方“更新”应用以植入恶意软件并盗取加密货币，再用录像诱骗下一名目标。
 
-telegram · zaihuapd · 12月25日 04:40
+telegram · zaihuapd · 12月26日 05:56
 
-**「背景」** anacron 是 Linux 上的按时间周期执行任务的调度工具，类似 cron，但面向并非持续开机的系统。据 The Hacker News 与 Tenable 引述的公开信息，该后门被编号为 CVE-2026-159651，除 Debian 外还涉及 Ubuntu 26.10（Stonking）中的 2.3-50ubuntu1，触发条件包括用户能够在 /tmp 创建匹配特定 SHA-256 哈希的内容（tool-2-1、tool-2-2）。MalwareTips 的报道称，这项改动于 2025 年 12 月引入，谷歌安全研究员 Charlie Schaezlein 在 oss-security 邮件列表上公布了此事（tool-2-3）。
+**「背景」** 《华尔街日报》此前报道称，专家将今年 10 月币安约 63 亿美元的加密资产失窃归因于朝鲜，FBI 随后认定朝鲜对逾 60 亿美元虚拟资产失窃负责。同一调查还称，这并非朝鲜人员首次入侵这家全球最大加密货币交易所。
 
-**「影响」** 使用 Debian unstable、testing 或 experimental 分支以及 Ubuntu 26.10 中 anacron 的用户应尽快升级：The Hacker News 报道称，Ubuntu 在 12 月 25 日发布的公告中表示已在 2.3-50ubuntu1.1 中修复 CVE-2026-159651（tool-3-1），BleepingComputer 则指出受影响版本通过 Debian 的 unstable、testing 和 experimental 分支分发（tool-3-3）。谷歌在 oss-security 的原始描述提到，利用前提是攻击者能在 /tmp 创建匹配特定 SHA-256 哈希的内容（tool-3-2）。
+**「影响」** 报道中的攻击链把虚假视频通话、应用“更新”和受害者录像连成链条，意味着一台员工设备失陷后，其录像还可能被用来诱骗联系人中的下一人。对交易所员工和需要处理加密资产的人员而言，通话中要求安装或更新应用应被当作高风险请求，并通过独立渠道核验。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html">Google Uncovers Linux Backdoor Hidden in Anacron Package...</a></li>
-<li><a href="https://www.tenable.com/blog/cve-2026-159651-frequently-asked-questions-about-the-anacron-supply-chain-backdoor">CVE-2026-159651: anacron backdoor FAQ ( Debian , Kali...) | Tenable</a></li>
-<li><a href="https://malwaretips.com/">MalwareTips Forums — Security Advice &amp; Malware Help</a></li>
-<li><a href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html">Google Uncovers Linux Backdoor Hidden in Anacron Package...</a></li>
-<li><a href="https://www.openwall.com/lists/oss-security/2026/12/24/12">oss-security - backdoor in upstream anacron since Dec 2025</a></li>
-<li><a href="https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/">Google finds year-old Anacron backdoor affecting Debian , Ubuntu...</a></li>
+<li><a href="https://www.wsj.com/tech/cybersecurity/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto-64824c5b">North Korea’s Hackers Used American AI to Steal Faces, Files ...</a></li>
+<li><a href="https://www.wsj.com/finance/clues-point-to-familiar-culprit-in-massive-binance-crypto-heist-north-korea-d1fd887d">Clues Point to North Korea in $6.3 Billion Binance Crypto ...</a></li>
+<li><a href="https://www.fbi.gov/investigate/cyber/alerts/2026/north-korea-responsible-for-6-billion-binance-attack">North Korea Responsible for $6 Billion+ Binance Attack — FBI</a></li>
 
 </ul>
 </details>
 
-**标签**: `#software supply chain`, `#Debian`, `#Linux security`, `#backdoor`, `#open source`
-
----
-
-<a id="item-tech-news-4"></a>
-### [Grug Brained Developer：用原始人幽默谈软件复杂度](https://grugbrain.dev/) ⭐️ 7.0/10
-
-一篇 2022 年发表的编程随笔《The Grug Brained Developer》在 Hacker News 上被重新分享，获得 587 分和 192 条评论；它没有推出新版本、工具或功能，而是作为旧文再次引发讨论。文章用原始人式幽默向软件开发者传达严肃主张：复杂度是软件开发的大敌，应通过简单、显式的代码和克制使用抽象来控制它。它更适合作为团队讨论和代码评审的提醒，而非可直接部署的技术方案。
-
-hackernews · tosh · 12月25日 13:35 · [社区讨论](https://news.ycombinator.com/item?id=51049398)
-
-**「背景」** 按 grugbrain.dev 页面自述，“grug brain developer”是一个自称并不聪明、写了多年程序却仍常感困惑的角色，他把经验整理成短小、易读且幽默的页面。Raph Levien 曾发布一版将该文转写成清晰英文的译本；据该译本说明，原文作者以化名“grug brain developer”写作。
-
-**「社区讨论」** 评论区对复杂度的来源存在分歧：vnorilo 认为，许多“意大利面代码”恰恰源于太多简单、增量式的改动叠加，是抽象和架构不足，而非过度抽象。sean\_the\_geek 则赞同“复杂度非常非常坏”的原则，并称自己会要求初级工程师设想五年后由他人调试和维护代码的情形。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://grugbrain.dev/">The Grug Brained Developer</a></li>
-<li><a href="https://gist.github.com/raphlinus/f6b34f85d63c4b73a0242481ed66ad82">Translation of grugbrain . dev into English · GitHub</a></li>
-
-</ul>
-</details>
-
-**标签**: `#software-engineering`, `#complexity`, `#simplicity`, `#programming-culture`, `#essay`
-
----
-
-<a id="item-tech-news-5"></a>
-### [日本数字厅系统遭非法访问，约 30 万人个人信息或外泄](https://www.digital.go.jp/press/20261225_01) ⭐️ 7.0/10
-
-日本数字厅 12 月 25 日表示，其运营的 Mynaportal 电子申请系统和法人设立一站式服务遭到外部非法访问，约 30 万人的姓名、住址等信息可能外泄，其中约 9000 人的个人编号、1.1 万人的账户号码被波及。该厅 12 月 19 日检测到异常并于当天停用相关服务，目前尚未确认出现二次损害，目标是明年 1 月尽早恢复服务。数字厅同时说明上述数字可能随调查进展而变动。
-
-telegram · zaihuapd · 12月25日 09:10
-
-**「背景」** Mynaportal 是日本数字厅面向个人的在线申请门户，个人编号（My Number）在其中作为办理手续时的个人识别号码使用；法人设立一站式服务则面向开办公司的申请人集中办理登记手续。两套系统都需要留存申请人的姓名、住址等身份信息，这也正是此次可能被访问的数据范围。
-
-**「影响」** 在服务停用至恢复期间，使用 Mynaportal 的个人用户和通过一站式服务办理公司设立的申请人无法在线提交相关手续。约 9000 名个人编号和 1.1 万个账户号码被列入可能的泄露范围，其风险高于仅涉及姓名、住址的用户；但数字厅表示尚未确认二次损害，且人数可能随调查修正。
-
-**标签**: `#cybersecurity`, `#data breach`, `#digital government`, `#privacy`, `#Japan`
+**标签**: `#网络安全`, `#AI 滥用`, `#朝鲜黑客`, `#恶意软件`, `#加密货币`
 
 ---
 
 ## 财经新闻
 
 <a id="item-finance-news-1"></a>
-### [商务部回应美方拟签署出口管制现代化法案：坚决反对并将反制](https://api3.cls.cn/share/article/2573242?os=web&amp;sv=8.7.9&amp;app=) ⭐️ 7.0/10
+### [工信部部署 2027 年行业治理：整治无序竞争、调控光伏与锂电池产能](https://api3.cls.cn/share/article/2573425?os=web&amp;sv=8.7.9&amp;app=) ⭐️ 7.0/10
 
-商务部新闻发言人 12 月 25 日就美方拟签署《2026 年出口管制现代化法案》答记者问时表示，中方坚决反对并将坚决反制，警告该立法若实施将严重冲击全球产供链稳定。美国总统特朗普 12 月 24 日称，尽管担忧该法案可能引发诸多问题，仍将签署。
+12 月 25 日至 26 日在北京召开的全国工业和信息化工作会议部署，2027 年要综合整治无序非理性竞争，做好光伏、锂电池等的产能调控。会议未公布具体措施或量化目标。
 
-rss · 财联社-电报-加红 · 12月25日 11:52
+rss · 财联社-电报-加红 · 12月26日 03:03
 
-**「背景」** 该法案此前已获美国国会通过；出口管制是指政府要求特定技术或产品在出口前须获得许可。
-
-**「影响」** 据报道，该法案将收紧人工智能芯片的许可要求并限制半导体制造设备出口，使依赖全球半导体供应链的企业面临更严合规和供货限制。
+**「背景」** 此前，2025 年 12 月公布的一份方案已提出依法治理光伏等产品的低价竞争，并引导地方有序布局光伏、锂电池产业、指导地方梳理产能情况（tool-1-3）。此次会议表述将相关工作纳入 2027 年行业治理部署。
 
 <details><summary>参考链接</summary>
 <ul>
-<li>Export Controls Modernization Act of 2026 - Wikipedia</li>
-<li>US Congress Passes Sweeping Export Controls Modernization Act of 2026 Targeting AI, Chips, and Compute, but Impacting All Exporters - Lexology</li>
-<li>Congress passes bill that tightens chip export controls | Manufacturing Dive</li>
+<li>工信部发声 光伏行业再迎产能调控强信号</li>
 
 </ul>
 </details>
 
-**标签**: `#export controls`, `#US-China trade`, `#trade policy`, `#supply chains`, `#technology regulation`
+**标签**: `#industrial policy`, `#China`, `#solar PV`, `#lithium batteries`, `#capacity regulation`
 
 ---
 
 <a id="item-finance-news-2"></a>
-### [西安奕材拟投约 97 亿元建合肥 12 英寸硅片基地，并追加约 60 亿元扩产武汉](https://api3.cls.cn/share/article/2573198?os=web&amp;sv=8.7.9&amp;app=) ⭐️ 7.0/10
+### [北京印发“十五五”金融业发展规划](https://api3.cls.cn/share/article/2573398?os=web&amp;sv=8.7.9&amp;app=) ⭐️ 7.0/10
 
-西安奕材（688783.SH）12 月 25 日公告，拟与合肥经开区管委会及相关投资方签署合作协议，共同投资建设合肥硅材料基地项目，项目总投资约 97 亿元，规划产能约 50 万片/月；公司同日公告拟追加投资约 60 亿元扩建武汉基地，扩产完成后武汉地区产能合计将达 100 万片/月以上。两项目均生产集成电路用的 12 英寸硅单晶抛光片及外延片。
+北京市近日印发《北京市“十五五”时期金融业发展规划》，聚焦八个方面部署了 30 项重点任务。规划提出积极发展多层次股权市场，加强北股交与新三板、新三板与北交所的衔接，并推动北京证券交易所深化改革，包括优化发行上市制度、丰富产品体系等。
 
-rss · 财联社-电报-加红 · 12月25日 10:55
+rss · 财联社-电报-加红 · 12月26日 00:48
 
-**「背景」** 西安奕材主营 12 英寸硅片的研发、制造与生产，于 2025 年 10 月 28 日在上交所科创板挂牌上市。
+**「背景」** “十五五”规划覆盖 2026 年至 2030 年，是中国的五年期发展蓝图；北京这份规划是面向金融业的系统性部署，属于方向性框架，未公布量化目标或资金安排。
 
-**「影响」** 根据行业梳理，本土厂商规划的 12 英寸硅片产能合计在 700 万片/月以上，计划在 2026 至 2027 年集中释放；此类扩产将增加国内芯片制造企业的本土硅片供应来源。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://finance.sina.com.cn/stock/wbstock/2025-10-28/doc-infvmrrr1217159.shtml">西 安 奕 材 （SH. 688783 ）成功登陆科创板 开启 公 司 发展新篇章！</a></li>
-<li>半导体硅片：国产替代加速，产能快速扩张 半导体硅片行业发展情况（2025–2026）1. 全球行业：周期触底复苏，结构性分化明显市场规模与增速：2025 年全球... - 雪球</li>
-
-</ul>
-</details>
-
-**标签**: `#semiconductors`, `#silicon wafers`, `#capital expenditure`, `#China manufacturing`, `#corporate investment`
+**标签**: `#中国政策`, `#十五五规划`, `#资本市场`, `#北京证券交易所`, `#金融业发展`
 
 ---
 {% endraw %}
